@@ -3,6 +3,7 @@ Depending on how old a save is will determine the difficulty of converting older
 
 ## Prerequisites
 HxDen (free hex editor)
+
 Save editor
 
 ## 0.765.4 -> 0.765.9

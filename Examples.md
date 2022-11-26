@@ -33,6 +33,8 @@ breeder.change_race('goblin')
 
 #sex: Accepts strings or another nephelym.variant.sex as input.
 breeder.change_sex('futa')
+
+x.save(save_out)
 ```
 
 ## Example 3: Save conversions
@@ -60,4 +62,34 @@ Some times the changes are too drastic for a simple header swap. One things to t
 new_save.nephelyms = old_save.nephelyms
 
 new_save.save(save_out)
+```
+
+## Example 4: Listing all Nephelyms
+Getting a list of Nephelyms easy as they are stored in a list, and the Nephelym class has a custom print function to help identify them. There are 2 blocks in the save struct that store Nephelyms. the palyermonster block and the offspringbuffer.
+### PlayerMonster
+This block contains all Nephelyms current in your possession and includes the breeder. Unless modified, the player is always the first index
+```
+x=NephelymSaveEditor(save_in)
+for neph in x.nephelyms:
+    print(neph)
+```
+### OffspringBuffer
+This block contains all Nephelyms not yet born for pregnant Nephelyms. Everything about the Nephelym are determined at conception. This block may have more Nephelyms than your Current number of Pregnant Nephelyms if a pregnant Nephelym was released.
+```
+for neph in x.offspringbuffer:
+    print(neph)
+```
+
+## Example 5: Exporting Nephelym to preset
+This feature allows for the exportation of a Nephelym or Spiritform to a preset. The second argument for output_folder is optional, and leaving it black will export the preset to the same folder as the editor.
+```
+x = NephelymSaveEditor(save_in)
+breeder = x.nephelyms[0]
+output_folder = preset_folder # optional argument
+
+# Export Breeder to Preset
+nephelym_to_preset(breeder, output_folder) # export to output_folder
+
+#Export Spiritform to Preset
+nephelym_to_preset(x.playerspiritform) # export to editor location
 ```

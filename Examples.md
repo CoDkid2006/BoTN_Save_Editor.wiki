@@ -113,7 +113,7 @@ x=NephelymSaveEditor(save_in)
 breeder = x.nephelyms[0]
 
 # Big dick mode. Default is adding trait level 3
-breeder.add_tratis('hung')
+breeder.add_trait('hung')
 
 # Give breeder busty level 2
 breeder.add_trait('busty', '2')
@@ -124,7 +124,7 @@ breeder.change_stat_level('rarity', 'A')
 # Set fertility to max level
 breeder.change_stat_level('fertility', 'S')
 
-# Remove Triats, correct level will need to be specified.
+# Remove Traits, correct level will need to be specified.
 breeder.remove_trait('slender')
 breeder.remove_trait('feral')
 

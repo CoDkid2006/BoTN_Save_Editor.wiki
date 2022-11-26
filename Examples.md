@@ -93,3 +93,42 @@ nephelym_to_preset(breeder, output_folder) # export to output_folder
 #Export Spiritform to Preset
 nephelym_to_preset(x.playerspiritform) # export to editor location
 ```
+
+## Example 6: Swapping Player default form
+In the game the players default for is determined by the Guid specified in the save. To change the default all that is needed is to change the guid the game looks at. WARNING if using another Nephelym as your new base, do NOT delete it. Deletion will cause the game to crash on next instance of loading the nephelym.
+```
+x=NephelymSaveEditor(save_in)
+
+# Change player to first Nephelym aqcuired
+x.set_player_nephelym(x.nephelyms[1].guid)
+
+x.save(save_out)
+```
+
+## Example 7: Adding Traits and Changing Stats
+Normally the max number of traits a Nephelym can have up-to is 15. Additionally, the Breeder normally can not have traits. But we can change that. Rarity is determined by stat level and number of traits, when breeding. The inverse is true for wild Nephelym.
+```
+x=NephelymSaveEditor(save_in)
+
+breeder = x.nephelyms[0]
+
+# Big dick mode. Default is adding trait level 3
+breeder.add_tratis('hung')
+
+# Give breeder busty level 2
+breeder.add_trait('busty', '2')
+
+# Change Rarity to Legendary
+breeder.change_stat_level('rarity', 'A')
+
+# Set fertility to max level
+breeder.change_stat_level('fertility', 'S')
+
+
+# Changing Size has own function so only one size is used at a time. It's possible to have multiple but smallest is used for animations.
+# Changing the Breeder size will not reflect in over world exploration. Additionally, game will softlock on some animations with wild/vagrant nephelyms.
+# It Is Highly recommended to keep the player normal size
+breeder.change_size('large')
+
+x.save(save_out)
+```

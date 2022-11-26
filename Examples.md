@@ -124,6 +124,9 @@ breeder.change_stat_level('rarity', 'A')
 # Set fertility to max level
 breeder.change_stat_level('fertility', 'S')
 
+# Remove Triats, correct level will need to be specified.
+breeder.remove_trait('slender')
+breeder.remove_trait('feral')
 
 # Changing Size has own function so only one size is used at a time. It's possible to have multiple but smallest is used for animations.
 # Changing the Breeder size will not reflect in over world exploration. Additionally, game will softlock on some animations with wild/vagrant nephelyms.

@@ -12,13 +12,13 @@ preset_folder = r'..\CharacterPresets'
 ```
 
 ## Example 1: Bit Similarity
-This is the most basic example. Loading a save and Saving it. Useful for checking bit similarity and new data blocks when the game updates
+This is the most basic example. Loading and saving a save. Useful for checking bit similarity and new data blocks when the game updates
 ```
 x=NephelymSaveEditor(save_in)
 x.save(save_out)
 ```
 
-## Example 2: Change Race, Sex, Name or player or Nephelym
+## Example 2: Change Race, Sex, Name of player or Nephelym
 The Nephelym class have built-in functions for changing theses values easily. All Nephelyms and players are stored in a list, The player is by default the first nephelym in the list. Easiest way to change values is to use string inputs. Invalid combinations in sex and race are automatically fixed. 
 ```
 x = NephelymSaveEditor(save_in)

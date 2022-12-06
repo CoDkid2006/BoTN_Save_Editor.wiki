@@ -135,3 +135,18 @@ breeder.change_size('large')
 
 x.save(save_out)
 ```
+## Example 8: Optimizing Offspring Buffer
+The Quickest way to raise world level is to release pregnant Nephelyms. However the game in it's current state doesn't remove the child from the offspring buffer when the pregnant mother is removed, either from releasing, quest completion, or ascending. This causes the save game to become bloated with Nephelyms being stuck in limbo, unable to be born and unable to be removed.
+'''
+x = NephelymSaveEditor(save_in)
+
+#Create a list of all valid offspring ids
+valid_offsprings = [parent.offspringid for parent in x.nephelyms]
+
+#loop over offspring and check if id is still valid. A copy is used because modifying the size of a list inside of a loop causes issues.
+for offspring in x.offspringbuffer.copy():
+    if offspring.guid not in valid_offsprings:
+        x.offspringbuffer.remove(offspring)
+
+x.save(save_out)
+'''

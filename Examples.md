@@ -95,11 +95,11 @@ nephelym_to_preset(x.playerspiritform) # export to editor location
 ```
 
 ## Example 6: Swapping Player default form
-In the game the players default for is determined by the Guid specified in the save. To change the default all that is needed is to change the guid the game looks at. WARNING if using another Nephelym as your new base, do NOT delete it. Deletion will cause the game to crash on next instance of loading the nephelym.
+In the game the players default form is determined by the Guid specified in the save. To change the default all that is needed is to change the guid the game looks at. WARNING if using another Nephelym as your new base, do NOT delete it. Deletion will cause the game to crash on next instance of loading the nephelym.
 ```
 x=NephelymSaveEditor(save_in)
 
-# Change player to first Nephelym aqcuired
+# Change player to first Nephelym acquired
 x.set_player_nephelym(x.nephelyms[1].guid)
 
 x.save(save_out)
@@ -137,16 +137,15 @@ x.save(save_out)
 ```
 ## Example 8: Optimizing Offspring Buffer
 The Quickest way to raise world level is to release pregnant Nephelyms. However the game in it's current state doesn't remove the child from the offspring buffer when the pregnant mother is removed, either from releasing, quest completion, or ascending. This causes the save game to become bloated with Nephelyms being stuck in limbo, unable to be born and unable to be removed.
+### Keep Orphaned Nephelyms
 ```
 x = NephelymSaveEditor(save_in)
-
-#Create a list of all valid offspring ids
-valid_offsprings = [parent.offspringid for parent in x.nephelyms]
-
-#loop over offspring and check if id is still valid. A copy is used because modifying the size of a list inside of a loop causes issues.
-for offspring in x.offspringbuffer.copy():
-    if offspring.guid not in valid_offsprings:
-        x.offspringbuffer.remove(offspring)
-
+x.remove_orphans()
+x.save(save_out)
+```
+### Remove Orphaned Nephelyms
+```
+x = NephelymSaveEditor(save_in)
+x.remove_orphans(keep=False)
 x.save(save_out)
 ```
